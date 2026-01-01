@@ -89,6 +89,10 @@ model User {
   reviews           Review[]
   wishlist          Wishlist?
   notifications     Notification[]
+  auditLogs         AuditLog[]
+  loyaltyAccount    LoyaltyAccount?
+  abandonedCarts    AbandonedCartRecovery[]
+  giftCardsPurchased GiftCard[] @relation("GiftCardPurchaser")
   
   // Soft delete
   deletedAt         DateTime?
@@ -290,11 +294,13 @@ model Cart {
   
   // Relations
   items       CartItem[]
+  abandonedRecoveries AbandonedCartRecovery[]
   
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
   @@index([userId])
+  @@index([updatedAt])
   @@map("carts")
 }
 
@@ -347,6 +353,8 @@ model Order {
   items           OrderItem[]
   payment         Payment?
   shipment        Shipment?
+  giftCardUsages  GiftCardUsage[]
+  abandonedCartRecoveries AbandonedCartRecovery[]
   
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt

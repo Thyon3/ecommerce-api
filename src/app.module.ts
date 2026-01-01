@@ -20,6 +20,13 @@ import { ShippingModule } from './shipping/shipping.module';
 import { WishlistModule } from './wishlist/wishlist.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { AnalyticsModule } from './analytics/analytics.module';
+import { WebhooksModule } from './webhooks/webhooks.module';
+import { AuditModule } from './audit/audit.module';
+import { RecommendationsModule } from './recommendations/recommendations.module';
+import { LoyaltyModule } from './loyalty/loyalty.module';
+import { AbandonedCartModule } from './abandoned-cart/abandoned-cart.module';
+import { ReportsModule } from './reports/reports.module';
+import { GiftCardsModule } from './gift-cards/gift-cards.module';
 
 @Module({
   imports: [
@@ -48,6 +55,13 @@ import { AnalyticsModule } from './analytics/analytics.module';
     WishlistModule,
     NotificationsModule,
     AnalyticsModule,
+    WebhooksModule,
+    AuditModule,
+    RecommendationsModule,
+    LoyaltyModule,
+    AbandonedCartModule,
+    ReportsModule,
+    GiftCardsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

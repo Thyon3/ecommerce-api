@@ -550,3 +550,204 @@ model Notification {
   @@index([createdAt])
   @@map("notifications")
 }
+
+// ==================== Webhook Models ====================
+
+model Webhook {
+  id          String        @id @default(uuid())
+  url         String
+  events      String[]
+  secret      String
+  isActive    Boolean       @default(true)
+  description String?
+  
+  logs        WebhookLog[]
+  
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([isActive])
+  @@map("webhooks")
+}
+
+model WebhookLog {
+  id          String    @id @default(uuid())
+  webhookId   String
+  webhook     Webhook   @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+  
+  event       String
+  payload     Json
+  statusCode  Int
+  success     Boolean
+  response    Json?
+  error       String?
+  
+  createdAt   DateTime  @default(now())
+
+  @@index([webhookId])
+  @@index([event])
+  @@index([createdAt])
+  @@map("webhook_logs")
+}
+
+// ==================== Audit Log Models ====================
+
+model AuditLog {
+  id          String    @id @default(uuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  action      String
+  entityType  String
+  entityId    String
+  changes     Json
+  metadata    Json
+  
+  ipAddress   String?
+  userAgent   String?
+  
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+  @@index([entityType, entityId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ==================== Loyalty Program Models ====================
+
+model LoyaltyAccount {
+  id              String               @id @default(uuid())
+  userId          String               @unique
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  points          Int                  @default(0)
+  lifetimePoints  Int                  @default(0)
+  tier            String               @default("BRONZE") // BRONZE, SILVER, GOLD, PLATINUM
+  
+  transactions    LoyaltyTransaction[]
+  
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([userId])
+  @@index([tier])
+  @@index([lifetimePoints])
+  @@map("loyalty_accounts")
+}
+
+model LoyaltyTransaction {
+  id          String    @id @default(uuid())
+  userId      String
+  
+  points      Int
+  type        String    // EARN, REDEEM
+  reason      String
+  referenceId String?
+  balanceAfter Int
+  
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+  @@map("loyalty_transactions")
+}
+
+// ==================== Abandoned Cart Recovery Models ====================
+
+model AbandonedCartRecovery {
+  id              String    @id @default(uuid())
+  cartId          String
+  cart            Cart      @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  itemCount       Int
+  cartValue       Decimal   @db.Decimal(10, 2)
+  recoveryToken   String    @unique
+  
+  emailSentAt     DateTime?
+  emailSentCount  Int       @default(0)
+  clickedAt       DateTime?
+  recoveredAt     DateTime?
+  
+  orderId         String?
+  order           Order?    @relation(fields: [orderId], references: [id])
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([cartId])
+  @@index([userId])
+  @@index([recoveryToken])
+  @@index([recoveredAt])
+  @@index([createdAt])
+  @@map("abandoned_cart_recoveries")
+}
+
+// ==================== Tax Configuration Models ====================
+
+model TaxRate {
+  id          String   @id @default(uuid())
+  country     String
+  state       String?
+  city        String?
+  postalCode  String?
+  rate        Decimal  @db.Decimal(5, 2)
+  isActive    Boolean  @default(true)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([country, state])
+  @@index([isActive])
+  @@map("tax_rates")
+}
+
+// ==================== Gift Card Models ====================
+
+model GiftCard {
+  id            String    @id @default(uuid())
+  code          String    @unique
+  initialValue  Decimal   @db.Decimal(10, 2)
+  currentValue  Decimal   @db.Decimal(10, 2)
+  
+  purchasedBy   String?
+  purchaser     User?     @relation("GiftCardPurchaser", fields: [purchasedBy], references: [id])
+  
+  recipientEmail String?
+  recipientName  String?
+  message        String?
+  
+  isActive      Boolean   @default(true)
+  expiresAt     DateTime?
+  
+  usages        GiftCardUsage[]
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([code])
+  @@index([isActive])
+  @@map("gift_cards")
+}
+
+model GiftCardUsage {
+  id          String    @id @default(uuid())
+  giftCardId  String
+  giftCard    GiftCard  @relation(fields: [giftCardId], references: [id], onDelete: Cascade)
+  
+  orderId     String
+  order       Order     @relation(fields: [orderId], references: [id])
+  
+  amountUsed  Decimal   @db.Decimal(10, 2)
+  
+  createdAt   DateTime  @default(now())
+
+  @@index([giftCardId])
+  @@index([orderId])
+  @@map("gift_card_usages")
+}

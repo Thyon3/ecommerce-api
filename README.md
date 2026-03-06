@@ -2,7 +2,7 @@
 
 A complete, production-ready E-Commerce backend built with NestJS, PostgreSQL, Prisma ORM, and Supabase Storage..
 
-## 🚀 Features
+## 🚀 Features ✨
 
 ### Customer Features
 - **Authentication & Account Management**

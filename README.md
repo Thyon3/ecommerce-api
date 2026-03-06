@@ -11,6 +11,7 @@ A complete, production-ready E-Commerce backend built with NestJS, PostgreSQL, P
   - Password reset and email verification
   - Profile management
   - Address management
+  - Account settings
 
 - **Product Browsing**
   - Product listing with pagination and filters

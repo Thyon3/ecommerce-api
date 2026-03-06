@@ -1,6 +1,6 @@
 # E-Commerce Backend API
 
-A complete, production-ready E-Commerce backend built with NestJS, PostgreSQL, Prisma ORM, and Supabase Storage.
+A complete, production-ready E-Commerce backend built with NestJS, PostgreSQL, Prisma ORM, and Supabase Storage..
 
 ## 🚀 Features
 

@@ -24,6 +24,7 @@ A complete, production-ready E-Commerce backend built with NestJS, PostgreSQL, P
   - Persistent cart per user
   - Add/remove/update cart items
   - Wishlist management
+  - Cart sharing
 
 - **Order Management**
   - Complete checkout flow

@@ -43,7 +43,7 @@ lerna-debug.log*
 # Prisma migration files
 prisma/migrations
 
-# Temp files
+# Temporary files
 *.swp
 *.swo
 *~

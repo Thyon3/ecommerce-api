@@ -18,6 +18,7 @@ A complete, production-ready E-Commerce backend built with NestJS, PostgreSQL, P
   - Search by name, category, brand
   - Filter by price, rating, availability
   - Product reviews and ratings
+  - Product comparisons
 
 - **Shopping Cart & Wishlist**
   - Persistent cart per user

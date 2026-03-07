@@ -15,7 +15,7 @@ lerna-debug.log*
 # Operating System files
 .DS_Store
 
-# Tests
+# Test coverage files
 /coverage
 /.nyc_output
 

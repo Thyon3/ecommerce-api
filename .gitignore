@@ -3,7 +3,7 @@
 /node_modules
 /build
 
-# Logs
+# Log files
 logs
 *.log
 npm-debug.log*

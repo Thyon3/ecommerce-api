@@ -31,6 +31,7 @@ A complete, production-ready E-Commerce backend built with NestJS, PostgreSQL, P
   - Order tracking
   - Order history
   - Order cancellation
+  - Order reordering
 
 - **Reviews & Ratings**
   - Product reviews with ratings (1-5 stars)

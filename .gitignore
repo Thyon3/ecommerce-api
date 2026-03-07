@@ -28,7 +28,7 @@ lerna-debug.log*
 .settings/
 *.sublime-workspace
 
-# IDE - VSCode
+# VSCode editor files
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
